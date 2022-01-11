@@ -1,0 +1,78 @@
+#!/usr/bin/python
+
+import sys
+from math import*
+
+av = sys.argv
+ac = len(av)
+
+#def check_err():
+#    if (ac > 9):
+#        print("Error : Too much arguments\nThe format should be : ./104intersection opt xp yp zp xv yv zv p")
+#        sys.exit(84)
+#    if (ac < 9):
+#        print("Error : Not enough arguments\nThe format should be : ./104intersection opt xp yp zp xv yv zv p")
+#        sys.exit(84)
+#    if (av[1] == "ea"):
+#        print("Bonsoir non.")
+#        sys.exit(84)
+#    for i in range (ac):
+#        if (i != 0):
+#            try:
+#                int(av[i])
+#            except ValueError as e:
+#                sys.exit(84)
+#    if (int(av[1]) > 3 or int(av[1]) < 1):
+#        sys.exit(84)
+    
+#def help():
+#    print("USAGE")
+#    print("\t ./104intersection opt xp yp zp xv yv zv p\n")
+#    print("DESCRIPTION")
+#    print("opt\t\tsurface option: 1 for a sphere, 2 for a cylinder, 3 for a cone")
+#    print("(xp, yp, zp)\tcoordinates of a point by which the light ray passes through")
+#    print("(xv, yv, zv)\tcoordinates of a vector parallel to the light ray")
+#    print("p\t\tparameter: radius of the sphere, radius of the cylinder, or angle formed by the cone and the Z-axis")
+#    sys.exit(0)
+
+def torus(opt, a0, a1, a2, a3, a4, n):
+	#if (ac > 1):
+		#if (av[1] == "-h"):
+			#help()
+	#check_err()
+	opt = int(sys.argv[1])
+	a0 = int(sys.argv[2])
+	a1 = int(sys.argv[3])
+	a2 = int(sys.argv[4])
+	a3 = int(sys.argv[5])
+	a4 = int(sys.argv[6])
+	n = int(sys.argv[7])
+
+	if (opt == 1):
+		a = 0
+		b = 1
+		c = (a+b)/2
+		print(a)
+		print(c)
+		print()
+
+		x = a
+		af_ = a4*x**4 + a3*x**3 + a2*x**2 + a1*x + a0
+		afp = 4*a4*x**3 + 3*a3*x**2 + 2*a2*x + a1
+		print(af_)
+		print(afp)
+
+		x = c
+		cf_ = a4*x**4 + a3*x**3 + a2*x**2 + a1*x + a0
+		cfp = 4*a4*x**3 + 3*a3*x**2 + 2*a2*x + a1
+		print(cf_)
+		print(cfp)
+
+
+			#print("({i10:.3f}, {i20:.3f}, {i30:.3f})".format(i10=i1, i20=i2, i30=i3))
+			#print("({i40:.3f}, {i50:.3f}, {i60:.3f})".format(i40=i4, i50=i5, i60=i6))
+######################################################################################################################################################################################################
+
+
+#check_err()
+torus(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6], sys.argv[7])
