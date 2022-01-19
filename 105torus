@@ -6,34 +6,35 @@ from math import*
 av = sys.argv
 ac = len(av)
 
-#def check_err():
-#    if (ac > 9):
-#        print("Error : Too much arguments\nThe format should be : ./104intersection opt xp yp zp xv yv zv p")
-#        sys.exit(84)
-#    if (ac < 9):
-#        print("Error : Not enough arguments\nThe format should be : ./104intersection opt xp yp zp xv yv zv p")
-#        sys.exit(84)
-#    if (av[1] == "ea"):
-#        print("Bonsoir non.")
-#        sys.exit(84)
-#    for i in range (ac):
-#        if (i != 0):
-#            try:
-#                int(av[i])
-#            except ValueError as e:
-#                sys.exit(84)
-#    if (int(av[1]) > 3 or int(av[1]) < 1):
-#        sys.exit(84)
-    
-#def help():
-#    print("USAGE")
-#    print("\t ./104intersection opt xp yp zp xv yv zv p\n")
-#    print("DESCRIPTION")
-#    print("opt\t\tsurface option: 1 for a sphere, 2 for a cylinder, 3 for a cone")
-#    print("(xp, yp, zp)\tcoordinates of a point by which the light ray passes through")
-#    print("(xv, yv, zv)\tcoordinates of a vector parallel to the light ray")
-#    print("p\t\tparameter: radius of the sphere, radius of the cylinder, or angle formed by the cone and the Z-axis")
-#    sys.exit(0)
+def help():
+    print("USAGE")
+    print("\t./105torus opt a0 a1 a2 a3 a4 n\n")
+    print("DESCRIPTION")
+    print("\topt\tmethod option: \n\t\t\t1 for the bisection method\n\t\t\t2 for Newton's method\n\t\t\t3 for the secant method")
+    print("\ta[0-4]\tcoefficients of the equation")
+    print("\tn\tprecision (the application of the polynomial to the solution should be smaller than 10^-n")
+    sys.exit(0)
+
+def check_err():
+	if (ac > 1 and av[1] == "-h"):
+		help()
+	if (ac > 1 and av[1] == "ed"):
+		print("Emotional Damage")
+		sys.exit(84)
+	if (ac > 8):
+		print("Error : Too much arguments\nThe format should be : ./105torus opt a0 a1 a2 a3 a4 n")
+		sys.exit(84)
+	if (ac < 8):
+		print("Error : Not enough arguments\nThe format should be : ./105torus opt a0 a1 a2 a3 a4 n")
+		sys.exit(84)
+	for i in range (ac):
+		if (i != 0):
+			try:
+				int(av[i])
+			except ValueError as e:
+				sys.exit(84)
+	if (int(av[1]) > 3 or int(av[1]) < 1):
+		sys.exit(84)
 
 def torus(opt, a0, a1, a2, a3, a4, n):
 	#if (ac > 1):
@@ -53,20 +54,36 @@ def torus(opt, a0, a1, a2, a3, a4, n):
 		b = 1
 		c = (a+b)/2
 		i = 0
-		print(a)
-		print(c)
+		#print(a)
+		#print(c)
 		while (i < n):
 			x = a
 			af_ = a4*x**4 + a3*x**3 + a2*x**2 + a1*x + a0
 			afp = 4*a4*x**3 + 3*a3*x**2 + 2*a2*x + a1
-			print(af_)
-			print(afp)
+			#print(af_)
+			#print(afp)
 
 			x = c
 			cf_ = a4*x**4 + a3*x**3 + a2*x**2 + a1*x + a0
 			cfp = 4*a4*x**3 + 3*a3*x**2 + 2*a2*x + a1
-			print(cf_)
-			print(cfp)
+			#print(cf_)
+			#print(cfp)
+
+			sign = af_ * cf_
+			#print("af", af_)
+			#print("cf", cf_)
+			#print("signe", sign)
+			if (sign > 0):
+				a2 = 0
+				b2 = 1
+				c2 = (a2+b2)/2
+				print("x =", c2)
+				
+			if (sign < 0):
+				a2 = a
+				b2 = c
+				c2 = (a2+b2)/2
+				print("x =", c2)
 
 			i = i + 1
 	
@@ -75,7 +92,6 @@ def torus(opt, a0, a1, a2, a3, a4, n):
 			#print("({i10:.3f}, {i20:.3f}, {i30:.3f})".format(i10=i1, i20=i2, i30=i3))
 			#print("({i40:.3f}, {i50:.3f}, {i60:.3f})".format(i40=i4, i50=i5, i60=i6))
 ######################################################################################################################################################################################################
-sys.exit(84)
 
-#check_err()
-#torus(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6], sys.argv[7])
+check_err()
+torus(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6], sys.argv[7])
