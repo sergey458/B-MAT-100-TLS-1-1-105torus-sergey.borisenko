@@ -52,27 +52,30 @@ def torus(opt, a0, a1, a2, a3, a4, n):
 		a = 0
 		b = 1
 		c = (a+b)/2
+		i = 0
 		print(a)
 		print(c)
-		print()
+		while (i < n):
+			x = a
+			af_ = a4*x**4 + a3*x**3 + a2*x**2 + a1*x + a0
+			afp = 4*a4*x**3 + 3*a3*x**2 + 2*a2*x + a1
+			print(af_)
+			print(afp)
 
-		x = a
-		af_ = a4*x**4 + a3*x**3 + a2*x**2 + a1*x + a0
-		afp = 4*a4*x**3 + 3*a3*x**2 + 2*a2*x + a1
-		print(af_)
-		print(afp)
+			x = c
+			cf_ = a4*x**4 + a3*x**3 + a2*x**2 + a1*x + a0
+			cfp = 4*a4*x**3 + 3*a3*x**2 + 2*a2*x + a1
+			print(cf_)
+			print(cfp)
 
-		x = c
-		cf_ = a4*x**4 + a3*x**3 + a2*x**2 + a1*x + a0
-		cfp = 4*a4*x**3 + 3*a3*x**2 + 2*a2*x + a1
-		print(cf_)
-		print(cfp)
+			i = i + 1
+	
 
 
 			#print("({i10:.3f}, {i20:.3f}, {i30:.3f})".format(i10=i1, i20=i2, i30=i3))
 			#print("({i40:.3f}, {i50:.3f}, {i60:.3f})".format(i40=i4, i50=i5, i60=i6))
 ######################################################################################################################################################################################################
-
+sys.exit(84)
 
 #check_err()
-torus(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6], sys.argv[7])
+#torus(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6], sys.argv[7])
