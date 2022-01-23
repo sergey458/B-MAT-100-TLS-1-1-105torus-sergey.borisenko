@@ -94,4 +94,5 @@ def torus(opt, a0, a1, a2, a3, a4, n):
 ######################################################################################################################################################################################################
 
 check_err()
-torus(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6], sys.argv[7])
+sys.exit(84)
+#torus(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6], sys.argv[7])
